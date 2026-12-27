@@ -127,25 +127,19 @@ defaults:
       subsection_title: "Reading Lists / Articles / Book Garden"
       subsection_url: "/study/reading/"
   - scope:
-      path: "personal/about.md"
+      path: "about.md"
     values:
       layout: "section"
-      main_section: "personal"
-      main_section_title: "Personal"
-      main_section_url: "/personal/"
-      subsection: "about"
-      subsection_title: "About Me"
-      subsection_url: "/personal/about/"
+      main_section: "about"
+      main_section_title: "About Me"
+      main_section_url: "/about/"
   - scope:
-      path: "personal/pictures.md"
+      path: "pictures.md"
     values:
-      layout: "subsection"
-      main_section: "personal"
-      main_section_title: "Personal"
-      main_section_url: "/personal/"
-      subsection: "pictures"
-      subsection_title: "Cool Pictures"
-      subsection_url: "/personal/pictures/"
+      layout: "section"
+      main_section: "pictures"
+      main_section_title: "Cool Pictures"
+      main_section_url: "/pictures/"
 
 sass:
   style: compressed

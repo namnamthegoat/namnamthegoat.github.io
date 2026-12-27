@@ -15,13 +15,13 @@ site:
 sections:
   writings:
     url: "/writings/"
-    nav_label: "[01. writings]"
+    nav_label: "[writings]"
     title: "Writings"
     description: "Unfinished drafts, essays, and general comments or linguistic notes."
     intro: "Three subsections live under Writings:"
     subsections:
       unfinished:
-        prefix: "01.1"
+        prefix: ""
         title: "Unfinished Writings"
         url: "/writings/unfinished/"
         collection: "unfinished"
@@ -30,7 +30,7 @@ sections:
         page_description: "Work-in-progress drafts, fragments, and unpolished lines of thought."
         page_intro: ""
       blogs:
-        prefix: "01.2"
+        prefix: ""
         title: "Blogs"
         url: "/writings/blogs/"
         collection: "blogs"
@@ -39,7 +39,7 @@ sections:
         page_description: "Finished essays, commentary, and longer-form writing."
         page_intro: ""
       notes:
-        prefix: "01.3"
+        prefix: ""
         title: "General Comments / Notes"
         url: "/writings/notes/"
         collection: "notes"
@@ -50,13 +50,13 @@ sections:
 
   study:
     url: "/study/"
-    nav_label: "[02. archive & study]"
+    nav_label: "[archive & study]"
     title: "Archive & Study"
     description: "Projects, math notes and commentary, and reading lists / book garden."
     intro: "Three subsections live under Archive & Study:"
     subsections:
       projects:
-        prefix: "02.1"
+        prefix: ""
         title: "Projects"
         url: "/study/projects/"
         collection: "projects"
@@ -65,7 +65,7 @@ sections:
         page_description: "Technical builds, curricula, programs, and experiments."
         page_intro: ""
       math:
-        prefix: "02.2"
+        prefix: ""
         title: "Math Notes / Commentary"
         url: "/study/math/"
         collection: "math"
@@ -74,7 +74,7 @@ sections:
         page_description: "Problems, solutions, proofs, and mathematical scratchpads."
         page_intro: ""
       reading:
-        prefix: "02.3"
+        prefix: ""
         title: "Reading Lists / Articles / Book Garden"
         url: "/study/reading/"
         collection: "reading"
@@ -83,28 +83,14 @@ sections:
         page_description: "Book recommendations, articles, and reference shelves."
         page_intro: ""
 
-  personal:
-    url: "/personal/"
-    nav_label: "[03. personal]"
-    title: "Personal"
-    description: "About me and a small gallery of cool pictures."
-    intro: "Two subsections live under Personal:"
-    subsections:
-      about:
-        prefix: "03.1"
-        title: "About Me"
-        url: "/personal/about/"
-        collection: ""
-        badge: "[page]"
-        card_description: "A short note on who maintains this index, interests, and links."
-        page_description: ""
-        page_intro: ""
-      pictures:
-        prefix: "03.2"
-        title: "Cool Pictures"
-        url: "/personal/pictures/"
-        collection: ""
-        badge: "[gallery]"
-        card_description: "Images dropped into assets/pictures/ or synced from Obsidian."
-        page_description: "A minimalist image shelf backed by assets/pictures/."
-        page_intro: ""
+  about:
+    url: "/about/"
+    nav_label: "[about me]"
+    title: "About Me"
+    description: ""
+
+  pictures:
+    url: "/pictures/"
+    nav_label: "[cool pictures]"
+    title: "Cool Pictures"
+    description: "A minimalist image shelf backed by assets/pictures/."

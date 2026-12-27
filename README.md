@@ -12,13 +12,12 @@ Minimalist early-2000s personal website built with Jekyll and hosted on GitHub P
    - **Projects** (`/study/projects/`, collection `_projects/`)
    - **Math Notes / Commentary** (`/study/math/`, collection `_math/`)
    - **Reading Lists / Articles / Book Garden** (`/study/reading/`, collection `_reading/`)
-3. **Personal** (`/personal/`)
-   - **About Me** (`/personal/about/`, page `personal/about.md`)
-   - **Cool Pictures** (`/personal/pictures/`, page `personal/pictures.md` + `assets/pictures/`)
+3. **About Me** (`/about/`, page `about.md`)
+4. **Cool Pictures** (`/pictures/`, page `pictures.md` + `assets/pictures/`)
 
 ## Adding Images to Cool Pictures
 
-There are two ways to publish images to `/personal/pictures/`:
+There are two ways to publish images to `/pictures/`:
 
 1. **Direct drop into the repo**:
    - Place `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, or `.avif` files into `assets/pictures/`.

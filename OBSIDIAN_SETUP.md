@@ -50,7 +50,7 @@ tags:
 | `projects` | `project` | `_projects/` | `/study/projects/<slug>/` |
 | `math` | `maths`, `math notes`, `math commentary` | `_math/` | `/study/math/<slug>/` |
 | `reading` | `reading lists`, `books`, `book reviews`, `book garden`, `articles`, `clippings` | `_reading/` | `/study/reading/<slug>/` |
-| `pictures` | `cool pictures` | `assets/pictures/` (+ `_notes/` if prose exists) | `/personal/pictures/` |
+| `pictures` | `cool pictures` | `assets/pictures/` (+ `_notes/` if prose exists) | `/pictures/` |
 
 If an unrecognized `subsection:` value is provided, the script prints a warning to `stderr` and falls back to `notes` (`_notes/`).
 

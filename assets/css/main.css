@@ -19,7 +19,7 @@
 
   /* Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
 *,
@@ -96,7 +96,7 @@ a:focus-visible {
   background-color: var(--cerulean);
   color: var(--gray-light);
   border-bottom: 1px solid var(--black-pure);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: bold;
   padding: 5px 10px;
@@ -159,7 +159,7 @@ a:focus-visible {
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px dashed var(--black-pure);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   display: flex;
   flex-wrap: wrap;
@@ -204,7 +204,7 @@ a:focus-visible {
 
 .sidebar-box-body {
   padding: 10px 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
 }
 
@@ -303,7 +303,7 @@ a:focus-visible {
 .box-titlebar {
   background-color: var(--black-pure);
   color: var(--gray-light);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: bold;
   padding: 4px 10px;
@@ -312,7 +312,7 @@ a:focus-visible {
 
 .sidebar-nav {
   padding: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
 }
 
@@ -417,7 +417,7 @@ a:focus-visible {
 /* Sidebar Index Info */
 .info-body {
   padding: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
 }
 
@@ -460,7 +460,7 @@ a:focus-visible {
   border: 1px solid var(--black-pure);
   background-color: var(--cerulean);
   color: var(--gray-light);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 0.04em;
@@ -491,7 +491,7 @@ a:focus-visible {
 .path-bar {
   background-color: var(--gray-shade);
   border-bottom: 1px solid var(--black-pure);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   padding: 5px 12px;
   color: var(--black-muted);
@@ -549,14 +549,14 @@ h3 {
 }
 
 .page-lead {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   color: var(--black-muted);
   margin: 8px 0 0 0;
 }
 
 .entry-substack-link {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--black-muted);
   margin: 8px 0 0 0;
@@ -565,7 +565,7 @@ h3 {
 
 .crumb-line,
 .entry-meta-line {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--black-muted);
   margin-bottom: 6px;
@@ -573,7 +573,7 @@ h3 {
 }
 
 .entry-tags {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
   color: var(--black-muted);
   margin: 10px 0 0 0;
@@ -678,7 +678,7 @@ h3 {
 }
 
 .prose figcaption {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--black-muted);
   margin-top: 6px;
@@ -686,7 +686,7 @@ h3 {
 }
 
 .prose sup {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 0;
 }
@@ -719,7 +719,7 @@ h3 {
 
 .prose .reversefootnote {
   text-decoration: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
 }
 
@@ -747,7 +747,7 @@ h3 {
 
 .prose th {
   background-color: var(--gray-shade);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .katex-display {
@@ -771,7 +771,7 @@ h3 {
 .module-bar {
   background-color: var(--gray-shade);
   border: 1px solid var(--black-pure);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: bold;
   padding: 4px 10px;
@@ -813,20 +813,20 @@ h3 {
 }
 
 .entry-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--black-muted);
   white-space: nowrap;
 }
 
 .entry-sep {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--black-muted);
   margin: 0 4px;
 }
 
 .entry-section-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--cerulean-deep);
   margin-right: 4px;
@@ -841,7 +841,7 @@ h3 {
   border: 1px dashed var(--black-pure);
   background-color: var(--gray-shade);
   padding: 14px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   color: var(--black-muted);
   margin-top: 10px;
@@ -879,7 +879,7 @@ h3 {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
 }
 
@@ -928,7 +928,7 @@ h3 {
 }
 
 .picture-empty-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: bold;
   color: var(--black-pure);
@@ -936,7 +936,7 @@ h3 {
 }
 
 .picture-empty-note {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--black-muted);
   margin: 0;
@@ -977,7 +977,7 @@ h3 {
 }
 
 .picture-caption {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
   color: var(--black-muted);
   margin-top: 6px;
@@ -989,7 +989,7 @@ h3 {
   margin-top: 22px;
   padding-top: 10px;
   border-top: 1px dashed var(--black-pure);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12.5px;
 }
 
@@ -1001,7 +1001,7 @@ h3 {
   background-color: var(--gray-shade);
   box-shadow: none;
   padding: 8px 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
   color: var(--black-muted);
   display: flex;

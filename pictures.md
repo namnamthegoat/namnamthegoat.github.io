@@ -1,8 +1,8 @@
 ---
-layout: subsection
-main_section: "personal"
-subsection: "pictures"
-permalink: /personal/pictures/
+layout: section
+title: "Cool Pictures"
+main_section: "pictures"
+permalink: /pictures/
 ---
 {% assign picture_files = "" | split: "" %}
 {% for file in site.static_files %}

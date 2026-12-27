@@ -148,16 +148,16 @@ class TestSiteStructure(unittest.TestCase):
             "/",
             "/writings/",
             "/study/",
-            "/personal/",
+            "/about/",
+            "/pictures/",
             "/writings/unfinished/",
             "/writings/blogs/",
             "/writings/notes/",
             "/study/projects/",
             "/study/math/",
             "/study/reading/",
-            "/personal/about/",
-            "/personal/pictures/",
         ]
+        self.assertFalse((SITE_DIR / "personal").exists(), "Old /personal/ directory should be removed")
         for url in expected_urls:
             rel = url.strip("/")
             target = SITE_DIR / rel / "index.html" if rel else SITE_DIR / "index.html"
@@ -172,9 +172,8 @@ class TestSiteStructure(unittest.TestCase):
     def test_top_nav_three_main_sections_all_eight_subsections_and_sidebar_layout(self):
         index_html = SITE_DIR / "index.html"
         index_text = index_html.read_text(encoding="utf-8")
-        parsed = parse_html_file(index_html)
 
-        # Header quick nav must have exactly 3 main sections (plus [home])
+        # Header quick nav must have 4 main sections (plus [home]): writings, study, about, pictures
         header_nav_match = re.search(
             r'<nav[^>]*class="[^"]*top-quick-nav[^"]*"[^>]*>(.*?)</nav>',
             index_text,
@@ -185,13 +184,13 @@ class TestSiteStructure(unittest.TestCase):
         main_section_hrefs = [h for h in header_hrefs if h != "/"]
         self.assertEqual(
             main_section_hrefs,
-            ["/writings/", "/study/", "/personal/"],
-            f"Expected 3 main sections in top nav, got {main_section_hrefs}",
+            ["/writings/", "/study/", "/about/", "/pictures/"],
+            f"Expected 4 main sections in top nav, got {main_section_hrefs}",
         )
 
-        # Main section pages must link to all 8 subsections
+        # /writings/ and /study/ section pages must link to their 6 subsections
         all_main_hrefs = set()
-        for sec_url in ("/writings/", "/study/", "/personal/"):
+        for sec_url in ("/writings/", "/study/"):
             sec_parsed = parse_html_file(SITE_DIR / sec_url.strip("/") / "index.html")
             for href, in_sidebar, _ in sec_parsed.links:
                 if not in_sidebar:
@@ -203,8 +202,6 @@ class TestSiteStructure(unittest.TestCase):
             "/study/projects/",
             "/study/math/",
             "/study/reading/",
-            "/personal/about/",
-            "/personal/pictures/",
         }
         for sub_url in expected_subsections:
             self.assertIn(
@@ -284,7 +281,7 @@ class TestSiteStructure(unittest.TestCase):
             if p.is_file() and p.suffix.lower() in img_exts
         )
 
-        pictures_html_path = SITE_DIR / "personal/pictures/index.html"
+        pictures_html_path = SITE_DIR / "pictures/index.html"
         self.assertTrue(pictures_html_path.is_file())
         parsed = parse_html_file(pictures_html_path)
         self.assertEqual(
@@ -342,7 +339,7 @@ class TestSiteStructure(unittest.TestCase):
                 0,
                 f"Isolated empty-gallery Jekyll build failed:\nSTDOUT:\n{proc_empty.stdout}\nSTDERR:\n{proc_empty.stderr}",
             )
-            empty_parsed = parse_html_file(tmp_repo / "_site/personal/pictures/index.html")
+            empty_parsed = parse_html_file(tmp_repo / "_site/pictures/index.html")
             self.assertEqual(len(empty_parsed.main_imgs), 0)
             self.assertIn("0 images uploaded", empty_parsed.main_text)
 
@@ -363,7 +360,7 @@ class TestSiteStructure(unittest.TestCase):
                 f"Isolated Jekyll build failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}",
             )
 
-            built_pic_page = tmp_repo / "_site/personal/pictures/index.html"
+            built_pic_page = tmp_repo / "_site/pictures/index.html"
             self.assertTrue(built_pic_page.is_file())
             built_parsed = parse_html_file(built_pic_page)
             self.assertEqual(len(built_parsed.main_imgs), 1)

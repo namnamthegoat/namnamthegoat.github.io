@@ -15,9 +15,11 @@
     </div>
     <nav class="top-quick-nav" aria-label="Main sections">
       <a href="/"{% if page.url == "/" %} class="is-active"{% endif %}>{{ ui_site.home_nav_label | default: "[home]" | escape }}</a>
-      <a href="{{ ui_sections.writings.url | default: '/writings/' }}"{% if page.main_section == "writings" %} class="is-active"{% endif %}>{{ ui_sections.writings.nav_label | default: "[01. writings]" | escape }}</a>
-      <a href="{{ ui_sections.study.url | default: '/study/' }}"{% if page.main_section == "study" %} class="is-active"{% endif %}>{{ ui_sections.study.nav_label | default: "[02. archive & study]" | escape }}</a>
-      <a href="{{ ui_sections.personal.url | default: '/personal/' }}"{% if page.main_section == "personal" %} class="is-active"{% endif %}>{{ ui_sections.personal.nav_label | default: "[03. personal]" | escape }}</a>
+      {% for pair in ui_sections %}
+        {% assign sec_key = pair[0] %}
+        {% assign sec_item = pair[1] %}
+        <a href="{{ sec_item.url }}"{% if page.main_section == sec_key %} class="is-active"{% endif %}>{{ sec_item.nav_label | escape }}</a>
+      {% endfor %}
     </nav>
   </div>
 </header>
