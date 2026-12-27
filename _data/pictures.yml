@@ -1,0 +1,6 @@
+# Optional metadata for images placed in assets/pictures/
+# Example:
+# - filename: example.jpg
+#   caption: "Evening walk near campus"
+#   date: "2026-12-27"
+[]

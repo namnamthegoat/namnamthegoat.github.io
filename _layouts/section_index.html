@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections.sections[page.main_section] %}
+<section class="section-page">
+  <header class="page-header">
+    <h1>{{ sec.title | default: page.title | escape }}</h1>
+    {% if sec.description and sec.description != "" %}
+      <p class="page-lead">{{ sec.description | escape }}</p>
+    {% elsif page.description and page.description != "" %}
+      <p class="page-lead">{{ page.description | escape }}</p>
+    {% endif %}
+  </header>
+
+  <div class="prose">
+    {% if sec.intro and sec.intro != "" %}
+      <p>{{ sec.intro | escape }}</p>
+    {% endif %}
+
+    {% assign body_check = content | strip %}
+    {% if body_check != "" %}
+      {{ content }}
+    {% endif %}
+
+    {% if sec.subsections %}
+      <div class="section-subcards">
+        {% for pair in sec.subsections %}
+          {% assign sub = pair[1] %}
+          <div class="section-subcard">
+            <div class="section-subcard-head">
+              <a href="{{ sub.url }}">{% if sub.prefix and sub.prefix != "" %}{{ sub.prefix | escape }} {% endif %}{{ sub.title | escape }}</a>
+              {% if sub.collection and sub.collection != "" %}
+                <span>({{ site[sub.collection] | size }} entries)</span>
+              {% elsif sub.badge and sub.badge != "" %}
+                <span>{{ sub.badge | escape }}</span>
+              {% endif %}
+            </div>
+            {% if sub.card_description and sub.card_description != "" %}
+              <p class="section-subcard-desc">{{ sub.card_description | escape }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>

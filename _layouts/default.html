@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <div class="site-shell">
+    {% include header.html %}
+    <div class="workspace-grid">
+      {% include sidebar.html %}
+      <main class="site-main">
+        <div class="path-bar">
+          <span class="path-prompt">path:</span>
+          <span class="path-value">{% if page.url == "/" %}~/{% else %}~{{ page.url }}{% endif %}</span>
+        </div>
+        <div class="main-content">
+          {{ content }}
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

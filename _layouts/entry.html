@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections.sections[page.main_section] %}
+{% assign sub = sec.subsections[page.subsection] %}
+{% assign sec_title = sec.title | default: page.main_section_title %}
+{% assign sec_url = sec.url | default: page.main_section_url %}
+{% assign sub_title = sub.title | default: page.subsection_title %}
+{% assign sub_url = sub.url | default: page.subsection_url %}
+<article class="entry-article">
+  <header class="entry-header">
+    <div class="entry-meta-line">
+      {% if sec_url and sub_url %}
+        [<a href="{{ sec_url }}">{{ sec_title | escape }}</a> / <a href="{{ sub_url }}">{{ sub_title | escape }}</a>]
+      {% endif %}
+      {% if page.date %}
+        &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% endif %}
+      {% if page.migrated_from %}
+        &middot; <span class="entry-origin">src: {{ page.migrated_from | escape }}</span>
+      {% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle and page.subtitle != "" %}
+      <p class="page-lead">{{ page.subtitle | escape }}</p>
+    {% endif %}
+    {% if page.original_url and page.original_url != "" %}
+      <p class="entry-substack-link">read this post on substack: <a href="{{ page.original_url }}" target="_blank" rel="noopener">{{ page.original_url | escape }}</a></p>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="entry-tags">
+        tags:
+        {% for tag in page.tags %}
+          <span class="tag-chip">{{ tag | escape }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="entry-body prose">
+    {{ content }}
+  </div>
+
+  <footer class="entry-footer">
+    {% if sub_url %}
+      <a href="{{ sub_url }}">&larr; back to {{ sub_title | escape }}</a>
+    {% else %}
+      <a href="/">&larr; back to index</a>
+    {% endif %}
+  </footer>
+</article>

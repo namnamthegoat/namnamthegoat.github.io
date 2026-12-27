@@ -1,0 +1,23 @@
+---
+layout: entry
+title: "doomscrolling and the cinema"
+subtitle: "an one off essay"
+description: "an one off essay"
+date: 2026-08-13 12:45:14 +0000
+original_url: "https://teredu.substack.com/p/doomscrolling-and-the-cinema"
+---
+A morning after a doomscrolling session is a nonalcoholic hangover. Slowly you reel from your bed, messy bedsheets and tussled hair and...what is that sensation? You blink once or twice. you wince in response. That is the ache in your eyeballs, and a dizzying feeling of numbness. Barthes explains this feeling of numbness all too well- ‘his body has become something sopitive, soft, limp, and he feels a little disjointed, even....irresponsible’. One might think from the similarity of description alone, that going to a movie theater is akin to doomscrolling
+
+On one part it is: the spaces transform you into a passive spectator. The darkness of the cinema hall made you something lesser, something meaner. Barthes (ever the eloquent descriptor) describes the hall as the site of ‘relaxation of postures’. ‘it is in this urban dark that the body’s freedom is generated’. Doomscrolling too generates a passivity, but its not a *relaxation of postures*. It is the relaxation of a singular posture. You are no longer trapped in a surrounding charged with uncertainty. No no, you are encased in your bed, covered amply in your blankets. The ac hums quietly as the sound of the reels pass through the air to your ears. What content! what content! mindless vibrations.
+
+A hypothetical review could summarise it all- no room to spread my legs!
+
+Cinema commodifies this very process of spreading, of *delocalisation*. You are extracted from your home and transported into a desert of strange things, strange beings, strange surroundings (alien comfort!). You confront this strangeness for yourself, but everything is seemingly removed from you in a blanket of darkness. The natural human instinct to shrink away from the unfamiliar is hence suppressed in favour of a relaxed immersion. The cinema is not the perfect encounter with the other, but many (like Barthes above) recognised its power. Maybe thats why people used to go on cinema as a first date- awkwardness takes a swift flight out of the hall.
+
+Besides there being a spatial difference in how these two modes of entertainment play out, the temporal experience too is different. The ache of your doomscrolling eyeballs is not hypnotic- you do not experience waking up from a slumber that was the film or the reels that you have watched. Reels are too short to provide any sort of long term anchor which your mind and body can attach onto. There is no continuity, only sporadic jumps from one video to the next in as little as 60 seconds (I hear they are experimenting with 30 seconds nowadays). You sleep, you reel into a reel, you watch it till your ears are sick of the idea, and you wake up again with the next one. continuous waking-ups. No anchor. No leaning into anything, only sudden jerks, then onto the next one, because of course you want to see the next reel.
+
+Overall, the almost erotic uncertainty of the cinema is transformed into a predetermined desire- for echo chambers, for content that is ready made for you. The uncertainty of the cinema hall is created from the uncertainty in the entertainment itself- when you first watch a film, you do not know how it will appeal to you. Whether it will frighten you, disgust you, make you laugh or squirm or screech. the creator does not know either how it will appeal to you, for the filmmaker remains far beyond the screen. In dystopian contrast, the algorithm aims to optimise your experience, to keep you watching. It does not need to know (nor does it care) what you will feel, it only needs to know that you will keep your eyes glued. To either the reels or the comment section, stay in the platform at all costs. Very little is left for pure play (actions with undetermined outcomes). Your doomscrolling session has already been scheduled for you. Would you like to begin?
+
+Of course, the same predetermination has been an integral part of cinema. We have always relied on some form of recommendations, some form of marketing. However, the alien experience was not totally diminished or expunged. Now, personalisation dominates over otherness and uncertainty. Not to mention that novelty and strange encounters do not exist at all, but that they have been minimised and diminished. Everything is tailored for you, the self multiplied and fragmented a billion times.
+
+Everyday in your modern life, your eyeballs ache in search of something unknown and uncertain, something alien, something painfully foreign. Something, something, anything. The question now arises- how do we get it back?

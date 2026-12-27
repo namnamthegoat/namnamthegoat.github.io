@@ -1,0 +1,151 @@
+title: "nam // web index"
+tagline: "writings, mathematical scratchpads, linguistics & personal archive"
+description: "Minimalist early-2000s personal web index: essays, unfinished drafts, math notes, book garden, projects, and archive."
+url: "https://namnamthegoat.github.io"
+baseurl: ""
+author:
+  name: "nam"
+  github: "namnamthegoat"
+  url: "https://namnamthegoat.github.io"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: mathjax
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+
+titles_from_headings:
+  enabled: true
+  strip_title: true
+  collections: true
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - scripts
+  - publish.sh
+  - OBSIDIAN_SETUP.md
+  - README.md
+  - technical
+  - .obsidian-sync-manifest.json
+  - tests
+  - node_modules
+
+collections:
+  blogs:
+    output: true
+    permalink: /writings/blogs/:name/
+  unfinished:
+    output: true
+    permalink: /writings/unfinished/:name/
+  notes:
+    output: true
+    permalink: /writings/notes/:name/
+  projects:
+    output: true
+    permalink: /study/projects/:name/
+  math:
+    output: true
+    permalink: /study/math/:name/
+  reading:
+    output: true
+    permalink: /study/reading/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "blogs"
+    values:
+      layout: "entry"
+      main_section: "writings"
+      main_section_title: "Writings"
+      main_section_url: "/writings/"
+      subsection: "blogs"
+      subsection_title: "Blogs"
+      subsection_url: "/writings/blogs/"
+  - scope:
+      path: ""
+      type: "unfinished"
+    values:
+      layout: "entry"
+      main_section: "writings"
+      main_section_title: "Writings"
+      main_section_url: "/writings/"
+      subsection: "unfinished"
+      subsection_title: "Unfinished Writings"
+      subsection_url: "/writings/unfinished/"
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "entry"
+      main_section: "writings"
+      main_section_title: "Writings"
+      main_section_url: "/writings/"
+      subsection: "notes"
+      subsection_title: "General Comments / Notes"
+      subsection_url: "/writings/notes/"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "entry"
+      main_section: "study"
+      main_section_title: "Archive & Study"
+      main_section_url: "/study/"
+      subsection: "projects"
+      subsection_title: "Projects"
+      subsection_url: "/study/projects/"
+  - scope:
+      path: ""
+      type: "math"
+    values:
+      layout: "entry"
+      main_section: "study"
+      main_section_title: "Archive & Study"
+      main_section_url: "/study/"
+      subsection: "math"
+      subsection_title: "Math Notes / Commentary"
+      subsection_url: "/study/math/"
+  - scope:
+      path: ""
+      type: "reading"
+    values:
+      layout: "entry"
+      main_section: "study"
+      main_section_title: "Archive & Study"
+      main_section_url: "/study/"
+      subsection: "reading"
+      subsection_title: "Reading Lists / Articles / Book Garden"
+      subsection_url: "/study/reading/"
+  - scope:
+      path: "personal/about.md"
+    values:
+      layout: "section"
+      main_section: "personal"
+      main_section_title: "Personal"
+      main_section_url: "/personal/"
+      subsection: "about"
+      subsection_title: "About Me"
+      subsection_url: "/personal/about/"
+  - scope:
+      path: "personal/pictures.md"
+    values:
+      layout: "subsection"
+      main_section: "personal"
+      main_section_title: "Personal"
+      main_section_url: "/personal/"
+      subsection: "pictures"
+      subsection_title: "Cool Pictures"
+      subsection_url: "/personal/pictures/"
+
+sass:
+  style: compressed

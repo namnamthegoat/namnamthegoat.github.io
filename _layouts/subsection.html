@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections.sections[page.main_section] %}
+{% assign sub = sec.subsections[page.subsection] %}
+{% assign sec_title = sec.title | default: page.main_section_title %}
+{% assign sec_url = sec.url | default: page.main_section_url %}
+{% assign sub_title = sub.title | default: page.title %}
+{% assign sub_desc = sub.page_description | default: page.description %}
+<section class="subsection-page">
+  <header class="page-header">
+    {% if sec_url and sec_title %}
+      <div class="crumb-line">
+        [section: <a href="{{ sec_url }}">{{ sec_title | escape }}</a>]
+      </div>
+    {% endif %}
+    <h1>{{ sub_title | escape }}</h1>
+    {% if sub_desc and sub_desc != "" %}
+      <p class="page-lead">{{ sub_desc | escape }}</p>
+    {% endif %}
+  </header>
+
+  {% assign intro_check = content | strip %}
+  {% if sub.page_intro and sub.page_intro != "" %}
+    <div class="prose subsection-intro">
+      <p>{{ sub.page_intro | escape }}</p>
+      {% if intro_check != "" %}{{ content }}{% endif %}
+    </div>
+  {% elsif intro_check != "" %}
+    <div class="prose subsection-intro">
+      {{ content }}
+    </div>
+  {% endif %}
+
+  {% if page.collection_name %}
+    {% assign col_items = site[page.collection_name] %}
+    <div class="subsection-entries">
+      <div class="module-bar">// entries ({{ col_items | size }})</div>
+      {% include entry-list.html entries=col_items %}
+    </div>
+  {% endif %}
+</section>

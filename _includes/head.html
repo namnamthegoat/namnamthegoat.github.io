@@ -1,0 +1,25 @@
+{% assign ui_site = site.data.sections.site %}
+{% assign site_label = ui_site.title | default: site.title %}
+{% assign sec_cfg = site.data.sections.sections[page.main_section] %}
+{% assign sub_cfg = sec_cfg.subsections[page.subsection] %}
+{% if page.layout == "section_index" %}
+  {% assign resolved_title = sec_cfg.title | default: page.title %}
+{% elsif page.layout == "subsection" or page.layout == "section" %}
+  {% assign resolved_title = sub_cfg.title | default: sec_cfg.title | default: page.title %}
+{% else %}
+  {% assign resolved_title = page.title %}
+{% endif %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if page.url == "/" %}{{ site_label | escape }}{% elsif resolved_title %}{{ resolved_title | escape }} :: {{ site_label | escape }}{% else %}{{ site_label | escape }}{% endif %}</title>
+{% seo title=false %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+{% if page.subsection == "math" or page.math == true or page.content contains "$$" %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mathtex-script-type.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']});"></script>
+{% endif %}

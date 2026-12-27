@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections.sections[page.main_section] %}
+{% assign sub = sec.subsections[page.subsection] %}
+{% assign heading = sub.title | default: sec.title | default: page.title %}
+{% assign desc = sub.page_description | default: page.description %}
+<section class="section-page">
+  <header class="page-header">
+    <h1>{{ heading | escape }}</h1>
+    {% if desc and desc != "" %}
+      <p class="page-lead">{{ desc | escape }}</p>
+    {% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</section>
