@@ -1,9 +1,21 @@
 ---
 layout: default
 ---
-<div class="home-module">
-  <div class="module-bar">// welcome</div>
-  <div class="home-module-body prose">
+{% assign ui_site = site.data.sections.site %}
+<article class="gw-home">
+  <header class="page-header gw-centered-header">
+    <h1>{{ ui_site.title | default: site.title | escape }}</h1>
+    {% assign tagline_text = ui_site.tagline | default: site.tagline %}
+    {% if tagline_text and tagline_text != "" %}
+      <p class="page-lead">{{ tagline_text | escape }}</p>
+    {% endif %}
+  </header>
+
+  <div class="gw-metadata-rule"></div>
+
+  <div class="prose gw-home-prose">
     {{ content }}
   </div>
-</div>
+
+  <div class="gw-ornament" aria-hidden="true">&#167;</div>
+</article>

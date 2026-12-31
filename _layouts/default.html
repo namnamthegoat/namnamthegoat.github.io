@@ -3,21 +3,30 @@
 <head>
   {% include head.html %}
 </head>
-<body>
-  <div class="site-shell">
-    {% include header.html %}
-    <div class="workspace-grid">
-      {% include sidebar.html %}
-      <main class="site-main">
-        <div class="path-bar">
-          <span class="path-prompt">path:</span>
-          <span class="path-value">{% if page.url == "/" %}~/{% else %}~{{ page.url }}{% endif %}</span>
-        </div>
-        <div class="main-content">
-          {{ content }}
-        </div>
-      </main>
-    </div>
+<body class="layout-{{ page.layout | default: 'default' }}{% if page.main_section %} section-{{ page.main_section }}{% endif %}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="gw-shell{% if page.main_section == 'pictures' or page.wide == true %} is-wide{% endif %}">
+    {% include sidebar.html %}
+
+    <main class="site-main" id="main-content">
+      <div class="gw-topbar">
+        <span class="path-value">{% if page.url == "/" %}~/{% else %}~{{ page.url }}{% endif %}</span>
+        <span class="gw-topbar-actions">
+          <a href="/sitemap/"{% if page.url == "/sitemap/" %} class="is-active"{% endif %}>Sitemap</a>
+          <span class="meta-dot">&middot;</span>
+          <button type="button" class="theme-toggle" id="reader-toggle" aria-label="Toggle reader mode" aria-pressed="false">Reader</button>
+          <span class="meta-dot">&middot;</span>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Dark</button>
+        </span>
+      </div>
+      <div class="main-content">
+        {{ content }}
+      </div>
+    </main>
+
+    {% unless page.main_section == 'pictures' or page.wide == true %}
+      <aside class="sidenote-column" id="sidenote-column" aria-label="Sidenotes"></aside>
+    {% endunless %}
   </div>
 </body>
 </html>

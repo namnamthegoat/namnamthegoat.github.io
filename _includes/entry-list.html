@@ -6,26 +6,28 @@
     {% for entry in dated_entries %}
       <li class="entry-row">
         <span class="entry-date">{{ entry.date | date: "%Y-%m-%d" }}</span>
-        <span class="entry-sep">|</span>
-        <a class="entry-link" href="{{ entry.url }}">{{ entry.title | escape }}</a>
-        {% if entry.description %}
-          <span class="entry-desc">&mdash; {{ entry.description | escape }}</span>
-        {% endif %}
+        <div class="entry-main">
+          <a class="entry-link" href="{{ entry.url }}">{{ entry.title | escape }}</a>
+          {% if entry.description and entry.description != "" %}
+            <span class="entry-desc">&mdash; {{ entry.description | escape }}</span>
+          {% endif %}
+        </div>
       </li>
     {% endfor %}
     {% for entry in undated_entries %}
       <li class="entry-row">
-        <span class="entry-date">----/--/--</span>
-        <span class="entry-sep">|</span>
-        <a class="entry-link" href="{{ entry.url }}">{{ entry.title | escape }}</a>
-        {% if entry.description %}
-          <span class="entry-desc">&mdash; {{ entry.description | escape }}</span>
-        {% endif %}
+        <span class="entry-date">&mdash;</span>
+        <div class="entry-main">
+          <a class="entry-link" href="{{ entry.url }}">{{ entry.title | escape }}</a>
+          {% if entry.description and entry.description != "" %}
+            <span class="entry-desc">&mdash; {{ entry.description | escape }}</span>
+          {% endif %}
+        </div>
       </li>
     {% endfor %}
   </ul>
 {% else %}
   <div class="empty-state-box">
-    {{ include.empty_message | default: "[0 entries yet — awaiting notes]" }}
+    {{ include.empty_message | default: "No entries yet." }}
   </div>
 {% endif %}

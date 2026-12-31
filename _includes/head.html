@@ -11,11 +11,22 @@
 {% endif %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% if page.url == "/" %}{{ site_label | escape }}{% elsif resolved_title %}{{ resolved_title | escape }} :: {{ site_label | escape }}{% else %}{{ site_label | escape }}{% endif %}</title>
+<title>{% if page.url == "/" %}{{ site_label | escape }}{% elsif resolved_title %}{{ resolved_title | escape }} · {{ site_label | escape }}{% else %}{{ site_label | escape }}{% endif %}</title>
 {% seo title=false %}
+<script>
+(function() {
+  try {
+    var saved = localStorage.getItem('nam_theme');
+    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
 <link rel="stylesheet" href="/assets/css/main.css">
 {% if page.subsection == "math" or page.math == true or page.content contains "$$" %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -23,3 +34,4 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mathtex-script-type.min.js" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']});"></script>
 {% endif %}
+<script defer src="/assets/js/gwern.js"></script>

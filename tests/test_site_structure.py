@@ -173,19 +173,19 @@ class TestSiteStructure(unittest.TestCase):
         index_html = SITE_DIR / "index.html"
         index_text = index_html.read_text(encoding="utf-8")
 
-        # Header quick nav must have 4 main sections (plus [home]): writings, study, about, pictures
-        header_nav_match = re.search(
-            r'<nav[^>]*class="[^"]*top-quick-nav[^"]*"[^>]*>(.*?)</nav>',
+        # Gwern left-rail nav must have 4 main sections (plus Home): writings, study, about, pictures
+        rail_nav_match = re.search(
+            r'<nav[^>]*class="[^"]*gw-nav[^"]*"[^>]*>(.*?)</nav>',
             index_text,
             re.DOTALL,
         )
-        self.assertIsNotNone(header_nav_match, "Missing top-quick-nav in header")
-        header_hrefs = re.findall(r'href="([^"]+)"', header_nav_match.group(1))
-        main_section_hrefs = [h for h in header_hrefs if h != "/"]
+        self.assertIsNotNone(rail_nav_match, "Missing gw-nav in sidebar")
+        nav_hrefs = re.findall(r'href="([^"]+)"', rail_nav_match.group(1))
+        main_section_hrefs = [h for h in nav_hrefs if h != "/"]
         self.assertEqual(
             main_section_hrefs,
             ["/writings/", "/study/", "/about/", "/pictures/"],
-            f"Expected 4 main sections in top nav, got {main_section_hrefs}",
+            f"Expected 4 main sections in gw-nav, got {main_section_hrefs}",
         )
 
         # /writings/ and /study/ section pages must link to their 6 subsections
@@ -223,7 +223,7 @@ class TestSiteStructure(unittest.TestCase):
         self.assertIsNotNone(sidebar_match, "Missing site-sidebar")
         sidebar_text = sidebar_match.group(1).lower()
         self.assertIn("currently reading", sidebar_text)
-        self.assertIn("// recent updates", sidebar_text)
+        self.assertIn("recent updates", sidebar_text)
 
     def test_all_nine_migrated_technical_notes_render_cleanly(self):
         self.assertFalse(
@@ -408,8 +408,8 @@ class TestSiteStructure(unittest.TestCase):
         css_text = css_path.read_text(encoding="utf-8")
         css_upper = css_text.upper()
 
-        for token in ("#DFE3E8", "#E8EBEE", "#D7DCE2", "#006B93", "#005575", "#000000"):
-            self.assertIn(token, css_upper, f"Missing palette token {token} in CSS")
+        for token in ("#F0F2F4", "#E6E9ED", "#006B93", "#111315", "SOURCE SERIF 4"):
+            self.assertIn(token, css_upper, f"Missing Gwern palette/type token {token} in CSS")
 
         for old_token in ("#F9F6EE", "#EDE8DC", "#E3DDD0", "COURIER NEW", "VERDANA"):
             self.assertNotIn(old_token, css_upper, f"Old token {old_token} should be replaced in CSS")
@@ -438,8 +438,8 @@ class TestSiteStructure(unittest.TestCase):
             )
 
         index_html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
-        titlebar_match = re.search(
-            r'<div[^>]*class="[^"]*site-titlebar[^"]*"[^>]*>(.*?)</div>',
+        topbar_match = re.search(
+            r'<div[^>]*class="[^"]*gw-topbar[^"]*"[^>]*>(.*?)</div>',
             index_html,
             re.DOTALL,
         )
@@ -448,10 +448,41 @@ class TestSiteStructure(unittest.TestCase):
             index_html,
             re.DOTALL,
         )
-        self.assertIsNotNone(titlebar_match, "Missing site-titlebar")
+        self.assertIsNotNone(topbar_match, "Missing gw-topbar")
         self.assertIsNone(footer_match, "site-footer should be removed")
-        self.assertIn("/sitemap.xml", titlebar_match.group(1))
+        self.assertIn('href="/sitemap/"', topbar_match.group(1))
+        self.assertTrue((SITE_DIR / "sitemap.xml").is_file(), "XML sitemap.xml should still exist for search engines")
         self.assertNotIn("NAM // WEB", index_html)
+
+    def test_html_sitemap_and_automatic_backlinks(self):
+        sitemap_path = SITE_DIR / "sitemap/index.html"
+        self.assertTrue(sitemap_path.is_file(), "Missing HTML sitemap /sitemap/")
+        sm_html = sitemap_path.read_text(encoding="utf-8")
+
+        for expected_href in (
+            "/writings/blogs/i-have-failed-at-being-an-essayist/",
+            "/writings/blogs/we-got-a-proof-for-the-generalised/",
+            "/writings/blogs/the-new-politics/",
+            "/writings/blogs/math-20-does-not-exist/",
+            "/writings/blogs/nation-building-has-no-jugaad/",
+            "/writings/blogs/doomscrolling-and-the-cinema/",
+            "/writings/unfinished/piety/",
+            "/writings/unfinished/dravidian-linguistics/",
+            "/writings/notes/some-native-terms-in-kundagannada/",
+            "/study/math/ye/",
+            "/study/reading/books/",
+            "/study/projects/programs/",
+            "/about/",
+            "/pictures/",
+            "/sitemap.xml",
+        ):
+            self.assertIn(expected_href, sm_html, f"HTML sitemap missing link {expected_href}")
+
+        self.assertIn('id="sitemap-filter"', sm_html)
+
+        math2_html = (SITE_DIR / "writings/blogs/math-20-does-not-exist/index.html").read_text(encoding="utf-8")
+        self.assertIn("gw-backlinks", math2_html, "Expected automatic Backlinks section on math-20-does-not-exist")
+        self.assertIn("/writings/blogs/we-got-a-proof-for-the-generalised/", math2_html)
 
     def test_all_six_substack_blog_posts_and_images_render(self):
         blog_slugs = [

@@ -19,7 +19,7 @@ Many people who questioned the proof of Navier-Stokes problem were undoubtedly l
 The Riemann Hypothesis, on the other hand, is virtually known by all with even a passing interest in the subject. Indeed, the Quasi-Riemann Hypothesis was proven in the epic OpenAI slop-drop, and many were astonished at the achievement- but many still thinking the problem in is full scope would be hard to tackle (at least within this year).
 
 <figure class="blog-figure">
-  <img src="/assets/blogs/82c9422b-5a2c-49f8-8fab-15873bf7e312_1242x775.jpeg" alt="I also neglected the power of exponentials" loading="lazy">
+  <img src="/assets/blogs/82c9422b-5a2c-49f8-8fab-15873bf7e312_1242x775.jpeg" alt="I also neglected the power of exponentials">
   <figcaption>I also neglected the power of exponentials</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ But it was all wrong - was it not?
 Claude ‘danced and twirled’ towards the proof, unaided except for 2 great ideas that Alpoge himself came up with. I have no doubt thats what the priestly class and the naysayers will latch onto when talking about the proof, and how it is the dawn of centaur-esque maths. Maths 2.0 is its other name. I am writing this down right now to pre-emptively quench the arguments against it.
 
 <figure class="blog-figure">
-  <img src="/assets/blogs/d1b32238-46dc-4cdd-90af-fc730d5a10d0_1284x1223.jpeg" alt="A slide from David Bessis’s recent lecture “The Fall of the Theorem Economy” at ENS. Src:X @PolyMathis0" loading="lazy">
+  <img src="/assets/blogs/d1b32238-46dc-4cdd-90af-fc730d5a10d0_1284x1223.jpeg" alt="A slide from David Bessis’s recent lecture “The Fall of the Theorem Economy” at ENS. Src:X @PolyMathis0">
   <figcaption><em>A slide from David Bessis’s recent lecture “<strong>The Fall of the Theorem Economy</strong>” at ENS. Src:X @PolyMathis0</em></figcaption>
 </figure>
 
@@ -37,7 +37,7 @@ This is not the start of a new centaur era- even Alpoge admits that Claude compl
 This may look like a case for centaur-math, but remember: barely 3 months prior, a mathematician had to test out hundreds of ideas to get the AI agents to go on the right path towards the proof on open problems (AFAIK Buckmaster personally spent entire sessions to get his ideas on the Euler equations to work). Now it is only *2.* That is not proof of some restriction on the capability of models, but rather that the amount of ideas that AI needs to use as a crutch before it can proceed unrestricted is decreasing *exponentially*. If you do not understand exponential growth, picture this. A pool starts with 2 algae (unable to put two and two two-gether) and goes to 2^10 algae (proving Erdos problems) to 2^20 algae (proving Navier Strokes) to..2^100 algae (proving the Generalised Riemann Hypothesis).
 
 <figure class="blog-figure">
-  <img src="/assets/blogs/18795a3f-5fa2-46ae-85c2-680769a9cd58_545x680.webp" alt="Image from 𝖌𝖎𝖘𝖙 (𖡎 era) (@lfgist)" loading="lazy">
+  <img src="/assets/blogs/18795a3f-5fa2-46ae-85c2-680769a9cd58_545x680.webp" alt="Image from 𝖌𝖎𝖘𝖙 (𖡎 era) (@lfgist)">
   <figcaption><em>The great naysayers of exponential growth</em>.</figcaption>
 </figure>
 

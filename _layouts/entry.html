@@ -7,45 +7,93 @@ layout: default
 {% assign sec_url = sec.url | default: page.main_section_url %}
 {% assign sub_title = sub.title | default: page.subsection_title %}
 {% assign sub_url = sub.url | default: page.subsection_url %}
-<article class="entry-article">
-  <header class="entry-header">
-    <div class="entry-meta-line">
-      {% if sec_url and sub_url %}
-        [<a href="{{ sec_url }}">{{ sec_title | escape }}</a> / <a href="{{ sub_url }}">{{ sub_title | escape }}</a>]
-      {% endif %}
-      {% if page.date %}
-        &middot; <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
-      {% endif %}
-      {% if page.migrated_from %}
-        &middot; <span class="entry-origin">src: {{ page.migrated_from | escape }}</span>
-      {% endif %}
-    </div>
+{% assign word_count = content | strip_html | number_of_words %}
+{% assign read_mins = word_count | divided_by: 220 %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+
+{% assign all_entries = "" | split: "" %}
+{% for item in site.blogs %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+{% for item in site.unfinished %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+{% for item in site.notes %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+{% for item in site.projects %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+{% for item in site.math %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+{% for item in site.reading %}{% assign all_entries = all_entries | push: item %}{% endfor %}
+
+{% assign backlinks = "" | split: "" %}
+{% for other in all_entries %}
+  {% if other.url != page.url %}
+    {% if other.content contains page.url %}
+      {% assign backlinks = backlinks | push: other %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<article class="entry-article"{% if page.subsection == "blogs" or page.subsection == "unfinished" %} data-dropcap="true"{% endif %}>
+  <header class="entry-header gw-centered-header">
     <h1>{{ page.title | escape }}</h1>
     {% if page.subtitle and page.subtitle != "" %}
       <p class="page-lead">{{ page.subtitle | escape }}</p>
     {% endif %}
+  </header>
+
+  <div id="page-metadata" class="gw-metadata">
+    <div class="gw-meta-row">
+      {% if sec_url and sub_url %}
+        <a href="{{ sec_url }}">{{ sec_title | escape }}</a> / <a href="{{ sub_url }}">{{ sub_title | escape }}</a>
+      {% endif %}
+      {% if page.date %}
+        <span class="meta-dot">&middot;</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% endif %}
+      {% if word_count >= 120 %}
+        <span class="meta-dot">&middot;</span>
+        <span>{{ read_mins }} min read</span>
+      {% endif %}
+      {% if page.migrated_from %}
+        <span class="meta-dot">&middot;</span>
+        <span class="entry-origin">src: {{ page.migrated_from | escape }}</span>
+      {% endif %}
+    </div>
     {% if page.original_url and page.original_url != "" %}
-      <p class="entry-substack-link">read this post on substack: <a href="{{ page.original_url }}" target="_blank" rel="noopener">{{ page.original_url | escape }}</a></p>
+      <div class="entry-substack-link">read this post on substack: <a href="{{ page.original_url }}" target="_blank" rel="noopener">{{ page.original_url | escape }}</a></div>
     {% endif %}
     {% if page.tags and page.tags.size > 0 %}
       <div class="entry-tags">
-        tags:
         {% for tag in page.tags %}
-          <span class="tag-chip">{{ tag | escape }}</span>
+          <span class="tag-chip">#{{ tag | escape }}</span>{% unless forloop.last %}<span class="meta-dot">&middot;</span>{% endunless %}
         {% endfor %}
       </div>
     {% endif %}
-  </header>
+  </div>
+
+  <nav class="gw-toc" id="gw-toc" aria-label="Table of contents" hidden></nav>
 
   <div class="entry-body prose">
     {{ content }}
   </div>
 
+  {% if backlinks.size > 0 %}
+    <section class="gw-backlinks" aria-label="Backlinks">
+      <h2 class="gw-backlinks-title">Backlinks</h2>
+      <ul class="gw-backlinks-list">
+        {% for bl in backlinks %}
+          <li>
+            {% if bl.date %}<time datetime="{{ bl.date | date_to_xmlschema }}">{{ bl.date | date: "%Y-%m-%d" }}</time>{% endif %}
+            <span class="entry-section-tag">{{ bl.subsection | default: "entry" }}</span>
+            <a href="{{ bl.url }}">{{ bl.title | escape }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <div class="gw-ornament" aria-hidden="true">&#167;</div>
+
   <footer class="entry-footer">
     {% if sub_url %}
-      <a href="{{ sub_url }}">&larr; back to {{ sub_title | escape }}</a>
+      <a href="{{ sub_url }}">&larr; Back to {{ sub_title | escape }}</a>
     {% else %}
-      <a href="/">&larr; back to index</a>
+      <a href="/">&larr; Back to Home</a>
     {% endif %}
   </footer>
 </article>

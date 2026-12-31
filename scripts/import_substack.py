@@ -276,7 +276,7 @@ def render_blocks(nodes: list, known_slugs: set, footnotes: list, download_imgs:
                             alt = re.sub(r"<[^>]+>", "", html.unescape(cap_inner)).strip()
                 blocks.append(
                     f'<figure class="blog-figure">\n'
-                    f'  <img src="{local_src}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
+                    f'  <img src="{local_src}" alt="{html.escape(alt, quote=True)}">'
                     f'{cap_html}\n'
                     f'</figure>'
                 )

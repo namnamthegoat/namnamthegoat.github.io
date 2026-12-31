@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign sec = site.data.sections.sections[page.main_section] %}
 <section class="section-page">
-  <header class="page-header">
+  <header class="page-header gw-centered-header">
     <h1>{{ sec.title | default: page.title | escape }}</h1>
     {% if sec.description and sec.description != "" %}
       <p class="page-lead">{{ sec.description | escape }}</p>
@@ -11,6 +11,8 @@ layout: default
       <p class="page-lead">{{ page.description | escape }}</p>
     {% endif %}
   </header>
+
+  <div class="gw-metadata-rule"></div>
 
   <div class="prose">
     {% if sec.intro and sec.intro != "" %}
@@ -23,22 +25,35 @@ layout: default
     {% endif %}
 
     {% if sec.subsections %}
-      <div class="section-subcards">
+      <div class="gw-index-list">
         {% for pair in sec.subsections %}
           {% assign sub = pair[1] %}
-          <div class="section-subcard">
-            <div class="section-subcard-head">
-              <a href="{{ sub.url }}">{% if sub.prefix and sub.prefix != "" %}{{ sub.prefix | escape }} {% endif %}{{ sub.title | escape }}</a>
+          {% assign col_items = site[sub.collection] | where_exp: "item", "item.date != nil" | sort: "date" | reverse %}
+          <section class="gw-index-section">
+            <div class="gw-index-head">
+              <h2 class="gw-index-title">
+                <a href="{{ sub.url }}">{% if sub.prefix and sub.prefix != "" %}{{ sub.prefix | escape }} {% endif %}{{ sub.title | escape }}</a>
+              </h2>
               {% if sub.collection and sub.collection != "" %}
-                <span>({{ site[sub.collection] | size }} entries)</span>
+                <span class="gw-index-count">{{ site[sub.collection] | size }} {% if site[sub.collection].size == 1 %}entry{% else %}entries{% endif %}</span>
               {% elsif sub.badge and sub.badge != "" %}
-                <span>{{ sub.badge | escape }}</span>
+                <span class="gw-index-count">{{ sub.badge | escape }}</span>
               {% endif %}
             </div>
             {% if sub.card_description and sub.card_description != "" %}
-              <p class="section-subcard-desc">{{ sub.card_description | escape }}</p>
+              <p class="gw-index-desc">{{ sub.card_description | escape }}</p>
             {% endif %}
-          </div>
+            {% if col_items and col_items.size > 0 %}
+              <ul class="gw-preview-list">
+                {% for entry in col_items limit: 3 %}
+                  <li>
+                    <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y-%m-%d" }}</time>
+                    <a href="{{ entry.url }}">{{ entry.title | escape }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </section>
         {% endfor %}
       </div>
     {% endif %}

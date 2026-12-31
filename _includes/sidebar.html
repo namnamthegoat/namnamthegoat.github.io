@@ -1,3 +1,5 @@
+{% assign ui_site = site.data.sections.site %}
+{% assign ui_sections = site.data.sections.sections %}
 {% assign total_entries = site.blogs.size | plus: site.unfinished.size | plus: site.notes.size | plus: site.projects.size | plus: site.math.size | plus: site.reading.size %}
 {% assign all_entries = "" | split: "" %}
 {% for item in site.blogs %}{% assign all_entries = all_entries | push: item %}{% endfor %}
@@ -10,10 +12,38 @@
 {% assign recent_entries = dated_entries | reverse %}
 {% assign latest_entry = dated_entries | last %}
 
-<aside class="site-sidebar" aria-label="Sidebar">
-  <div class="sidebar-box sidebar-reading">
-    <div class="box-titlebar">// currently reading</div>
-    <div class="sidebar-box-body">
+<aside class="site-sidebar" aria-label="Site navigation and marginalia">
+  <div class="gw-rail-top">
+    <div class="gw-brand">
+      <a class="gw-logo-link" href="/" aria-label="{{ ui_site.title | default: 'nam' | escape }} home">
+        <svg class="gw-logo" viewBox="0 0 40 46" width="38" height="44" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="43" fill="none" stroke="currentColor" stroke-width="1.25"/>
+          <rect x="4.5" y="4.5" width="31" height="37" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 2"/>
+          <text x="20" y="32" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="500" fill="currentColor">N</text>
+        </svg>
+      </a>
+      <div class="gw-brand-text">
+        <a class="gw-brand-title" href="/">{{ ui_site.title | default: site.title | escape }}</a>
+        {% assign tagline_text = ui_site.tagline | default: site.tagline %}
+        {% if tagline_text and tagline_text != "" %}
+          <p class="gw-brand-tagline">{{ tagline_text | escape }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <nav class="gw-nav" aria-label="Main sections">
+      <a href="/"{% if page.url == "/" %} class="is-active"{% endif %}>{{ ui_site.home_nav_label | default: "Home" | escape }}</a>
+      {% for pair in ui_sections %}
+        {% assign sec_key = pair[0] %}
+        {% assign sec_item = pair[1] %}
+        <a href="{{ sec_item.url }}"{% if page.main_section == sec_key %} class="is-active"{% endif %}>{{ sec_item.nav_label | escape }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <div class="gw-marginalia">
+    <section class="gw-margin-block sidebar-reading">
+      <h2 class="gw-margin-heading">Currently Reading</h2>
       {% if site.data.currently_reading and site.data.currently_reading.size > 0 %}
         <ul class="sidebar-reading-list">
           {% for book in site.data.currently_reading %}
@@ -26,7 +56,7 @@
                 {% endif %}
               </div>
               {% if book.author and book.author != "" %}
-                <div class="reading-author">— {{ book.author | escape }}</div>
+                <div class="reading-author">&mdash; {{ book.author | escape }}</div>
               {% endif %}
               {% if book.note and book.note != "" %}
                 <div class="reading-note">{{ book.note | escape }}</div>
@@ -35,40 +65,33 @@
           {% endfor %}
         </ul>
       {% else %}
-        <div class="sidebar-empty">[none listed]</div>
+        <p class="sidebar-empty">None listed.</p>
       {% endif %}
-    </div>
-  </div>
+    </section>
 
-  <div class="sidebar-box sidebar-updates">
-    <div class="box-titlebar">// recent updates</div>
-    <div class="sidebar-box-body">
+    <section class="gw-margin-block sidebar-updates">
+      <h2 class="gw-margin-heading">Recent Updates</h2>
       {% if recent_entries.size > 0 %}
         <ul class="sidebar-updates-list">
           {% for item in recent_entries limit: 8 %}
             <li class="sidebar-update-row">
               <div class="sidebar-update-meta">
-                <span class="entry-date">{{ item.date | date: "%Y-%m-%d" }}</span>
-                <span class="entry-section-tag">[{{ item.subsection | default: "entry" }}]</span>
+                <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y-%m-%d" }}</time>
+                <span class="entry-section-tag">{{ item.subsection | default: "entry" }}</span>
               </div>
               <a class="sidebar-update-link" href="{{ item.url }}">{{ item.title | escape }}</a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
-        <div class="sidebar-empty">[0 entries yet — awaiting notes]</div>
+        <p class="sidebar-empty">No entries yet.</p>
       {% endif %}
-    </div>
-  </div>
+    </section>
 
-  <div class="sidebar-box sidebar-info">
-    <div class="box-titlebar">// index info</div>
-    <div class="info-body">
-      <dl class="info-stats">
-        <div class="info-row"><dt>entries:</dt><dd>{{ total_entries }}</dd></div>
-        <div class="info-row"><dt>updated:</dt><dd>{% if latest_entry %}{{ latest_entry.date | date: "%Y-%m-%d" }}{% else %}{{ site.time | date: "%Y-%m-%d" }}{% endif %}</dd></div>
-        <div class="info-row"><dt>status:</dt><dd>online</dd></div>
-      </dl>
+    <div class="gw-colophon">
+      <span>{{ total_entries }} entries</span>
+      <span class="meta-dot">&middot;</span>
+      <span>updated {% if latest_entry %}{{ latest_entry.date | date: "%Y-%m-%d" }}{% else %}{{ site.time | date: "%Y-%m-%d" }}{% endif %}</span>
     </div>
   </div>
 </aside>

@@ -6,19 +6,19 @@
 # ==============================================================================
 
 site:
-  titlebar: "nam.github.io // personal web index"
-  title: "nam // web index"
-  tagline: "writings, mathematical scratchpads, linguistics & personal archive"
-  home_nav_label: "[home]"
-  footer_left: "nam.github.io :: personal archive"
+  titlebar: "nam"
+  title: "nam"
+  tagline: "writings, mathematical scratchpads, linguistics & archive"
+  home_nav_label: "Home"
+  footer_left: "nam"
 
 sections:
   writings:
     url: "/writings/"
-    nav_label: "[writings]"
+    nav_label: "Writings"
     title: "Writings"
     description: "Unfinished drafts, essays, and general comments or linguistic notes."
-    intro: "Three subsections live under Writings:"
+    intro: ""
     subsections:
       unfinished:
         prefix: ""
@@ -50,10 +50,10 @@ sections:
 
   study:
     url: "/study/"
-    nav_label: "[archive & study]"
+    nav_label: "Archive & Study"
     title: "Archive & Study"
     description: "Projects, math notes and commentary, and reading lists / book garden."
-    intro: "Three subsections live under Archive & Study:"
+    intro: ""
     subsections:
       projects:
         prefix: ""
@@ -85,12 +85,12 @@ sections:
 
   about:
     url: "/about/"
-    nav_label: "[about me]"
+    nav_label: "About Me"
     title: "About Me"
     description: ""
 
   pictures:
     url: "/pictures/"
-    nav_label: "[cool pictures]"
+    nav_label: "Cool Pictures"
     title: "Cool Pictures"
     description: "A minimalist image shelf backed by assets/pictures/."
